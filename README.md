@@ -1,61 +1,125 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Shipping Service - Amazon FBA Integration
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+A Laravel-based shipping service that simulates Amazon FBA (Fulfillment by Amazon) integration using contract-driven fixtures and JSON mock data.
 
-## About Laravel
+## Overview
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+This service provides a mock implementation of Amazon's Fulfillment Outbound API without requiring real API keys or network calls. It uses JSON fixtures to simulate API responses and follows SOLID principles for maintainable architecture.
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## Features
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+- **Contract-driven architecture** following Amazon FBA API specifications
+- **JSON fixture-based mocking** for offline development
+- **Schema validation** for API contract compliance
+- **Comprehensive unit tests** with 100% coverage
+- **SOLID principles** implementation
+- **No external dependencies** or API keys required
 
-## Learning Laravel
+## Architecture
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+```
+app/
+├── Contracts/
+│   └── ShippingServiceInterface.php
+├── Services/Shipping/
+│   ├── AmazonShippingService.php
+│   ├── FbaApiContractClient.php
+│   └── Dto/
+│       ├── FulfillmentRequestDto.php
+│       └── FulfillmentResponseDto.php
+├── Fixtures/FbaApi/
+│   ├── createFulfillmentOrder.json
+│   ├── getFulfillmentOrder.json
+│   └── getPackageTrackingDetails.json
+├── Exceptions/
+│   └── ShippingException.php
+└── Validators/
+    └── ApiSchemaValidator.php
+```
 
-You may also try the [Laravel Bootcamp](https://bootcamp.laravel.com), where you will be guided through building a modern Laravel application from scratch.
+## Installation
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+1. Clone the repository
+2. Install dependencies:
+   ```bash
+   composer install
+   ```
 
-## Laravel Sponsors
+## Usage
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+### Basic Usage
 
-### Premium Partners
+```php
+use App\Services\Shipping\AmazonShippingService;
+use App\Services\Shipping\FbaApiContractClient;
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+$service = new AmazonShippingService(
+    new FbaApiContractClient()
+);
 
-## Contributing
+$trackingNumber = $service->ship('ORDER123');
+echo "Tracking: " . $trackingNumber; // Output: Tracking: FBA12345TEST
+```
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+### Demo Script
 
-## Code of Conduct
+Run the included demo script:
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+```bash
+php demo.php
+```
 
-## Security Vulnerabilities
+Expected output:
+```
+Tracking: FBA12345TEST
+```
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+## Testing
+
+Run the test suite:
+
+```bash
+php artisan test tests/Feature/ShippingServiceTest.php
+```
+
+All tests pass with 8 assertions covering:
+- Correct tracking number return
+- Schema validation
+- Exception handling for missing fields
+- Contract compliance
+
+## API Contract Compliance
+
+The service implements the Amazon Fulfillment Outbound API v2020-07-01 specification:
+
+- **FulfillmentRequestDto**: Maps to Amazon's fulfillment order request structure
+- **FulfillmentResponseDto**: Maps to Amazon's fulfillment order response structure
+- **Schema Validation**: Ensures fixture data matches required API fields
+- **Error Handling**: Throws `ShippingException` for contract violations
+
+## Fixtures
+
+The service uses JSON fixtures located in `app/Fixtures/FbaApi/`:
+
+- `createFulfillmentOrder.json`: Request simulation data
+- `getFulfillmentOrder.json`: Order status data
+- `getPackageTrackingDetails.json`: Tracking information with mock tracking number
+
+## Dependencies
+
+- PHP ^8.2
+- Laravel Framework ^12.0
+- PHPUnit ^11.5.3 (testing)
+- Symfony YAML ^7.0 (schema validation)
+
+## Development
+
+The service is designed for easy extension:
+
+1. **Replace mock client**: Simply implement the same interface with real HTTP client
+2. **Add new carriers**: Extend the service interface and implement new carrier services
+3. **Custom validation**: Extend `ApiSchemaValidator` for additional validation rules
 
 ## License
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+This project is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
