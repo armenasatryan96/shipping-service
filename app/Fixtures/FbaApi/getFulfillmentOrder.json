@@ -1,0 +1,49 @@
+{
+  "fulfillmentOrderId": "FBA12345TEST",
+  "fulfillmentOrderStatus": "PROCESSING",
+  "displayableOrderId": "ORDER123",
+  "displayableOrderDate": "2024-01-15T10:30:00Z",
+  "displayableOrderComment": "Test order for shipping service",
+  "shippingSpeedCategory": "Standard",
+  "destinationAddress": {
+    "name": "John Doe",
+    "line1": "123 Main St",
+    "line2": "Apt 4B",
+    "city": "Seattle",
+    "stateOrProvinceCode": "WA",
+    "postalCode": "98101",
+    "countryCode": "US"
+  },
+  "items": [
+    {
+      "sellerSku": "SKU123",
+      "sellerFulfillmentOrderItemId": "ITEM123",
+      "quantity": 1,
+      "giftMessage": "",
+      "displayableComment": "",
+      "fulfillmentNetworkSku": "FNSKU123",
+      "perUnitDeclaredValue": {
+        "currencyCode": "USD",
+        "value": "29.99"
+      }
+    }
+  ],
+  "fulfillmentShipments": [
+    {
+      "fulfillmentShipmentId": "SHIP123",
+      "fulfillmentShipmentStatus": "SHIPPED",
+      "shippingDate": "2024-01-16T08:00:00Z",
+      "carrierCode": "UPS",
+      "trackingNumber": "FBA12345TEST",
+      "fulfillmentShipmentPackage": [
+        {
+          "packageNumber": 1,
+          "carrierCode": "UPS",
+          "trackingNumber": "FBA12345TEST",
+          "estimatedArrivalDate": "2024-01-18T18:00:00Z"
+        }
+      ]
+    }
+  ]
+}
+

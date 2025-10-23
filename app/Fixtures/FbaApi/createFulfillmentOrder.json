@@ -1,0 +1,32 @@
+{
+  "orderId": "ORDER123",
+  "marketplaceId": "ATVPDKIKX0DER",
+  "displayableOrderId": "ORDER123",
+  "displayableOrderDate": "2024-01-15T10:30:00Z",
+  "displayableOrderComment": "Test order for shipping service",
+  "shippingSpeedCategory": "Standard",
+  "destinationAddress": {
+    "name": "John Doe",
+    "line1": "123 Main St",
+    "line2": "Apt 4B",
+    "city": "Seattle",
+    "stateOrProvinceCode": "WA",
+    "postalCode": "98101",
+    "countryCode": "US"
+  },
+  "items": [
+    {
+      "sellerSku": "SKU123",
+      "sellerFulfillmentOrderItemId": "ITEM123",
+      "quantity": 1,
+      "giftMessage": "",
+      "displayableComment": "",
+      "fulfillmentNetworkSku": "FNSKU123",
+      "perUnitDeclaredValue": {
+        "currencyCode": "USD",
+        "value": "29.99"
+      }
+    }
+  ]
+}
+

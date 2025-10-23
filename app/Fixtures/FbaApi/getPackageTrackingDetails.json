@@ -1,0 +1,26 @@
+{
+  "trackingNumber": "FBA12345TEST",
+  "packageNumber": 1,
+  "carrierCode": "UPS",
+  "trackingEvents": [
+    {
+      "eventDate": "2024-01-16T08:00:00Z",
+      "eventCode": "PICKUP",
+      "eventDescription": "Package picked up by carrier"
+    },
+    {
+      "eventDate": "2024-01-16T12:30:00Z",
+      "eventCode": "IN_TRANSIT",
+      "eventDescription": "Package in transit"
+    },
+    {
+      "eventDate": "2024-01-18T10:15:00Z",
+      "eventCode": "OUT_FOR_DELIVERY",
+      "eventDescription": "Package out for delivery"
+    }
+  ],
+  "estimatedArrivalDate": "2024-01-18T18:00:00Z",
+  "shipDate": "2024-01-16T08:00:00Z",
+  "serviceLevel": "GROUND"
+}
+
